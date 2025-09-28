@@ -18,7 +18,7 @@ services:
     ports:
       - ${PORT_USER}:4000
     environment:
-      DATABASE_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017
+      DATABASE_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/usersdb?authSource=admin
       PORT_USER: ${PORT_USER}
       NODE_ENV: ${NODE_ENV}
     depends_on:
