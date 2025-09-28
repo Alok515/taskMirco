@@ -2,10 +2,6 @@ import { Router, Request, Response }  from "express";
 
 export const router = Router();
 
-router.get('/health-check', (req: Request, res: Response) => {
-    res.send('OK');
-});
-
 router.get('/users', (req: Request, res: Response) => {
     res.send('OK');
 });

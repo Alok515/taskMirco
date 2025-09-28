@@ -1,8 +1,9 @@
 import mongoose from "mongoose";
+import { env } from "../config/env";
 
 export async function connectToMongoDB() {
     try {
-        await mongoose.connect('mongodb://localhost:27017/users');
+        await mongoose.connect(env.DATABASE_URL);
         console.log('Connected to MongoDB');
     } catch (error) {
         console.error('Error connecting to MongoDB:', error);

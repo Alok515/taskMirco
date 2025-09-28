@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: mongodb
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+  
+  users:
+    build: ./users
+    container_name: users
+    restart: always
+    ports:
+      - ${PORT_USER}:4000
+    environment:
+      DATABASE_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017
+      PORT_USER: ${PORT_USER}
+      NODE_ENV: ${NODE_ENV}
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:
