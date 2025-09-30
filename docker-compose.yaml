@@ -24,5 +24,18 @@ services:
     depends_on:
       - mongodb
 
+  tasks:
+    build: ./task
+    container_name: tasks
+    restart: always
+    ports:
+      - ${PORT_TASK}:4001
+    environment:
+      DATABASE_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/tasksdb?authSource=admin
+      PORT_TASK: ${PORT_TASK}
+      NODE_ENV: ${NODE_ENV}
+    depends_on:
+      - mongodb
+
 volumes:
   mongodb_data:
